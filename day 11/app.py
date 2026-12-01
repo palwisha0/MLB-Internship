@@ -1,26 +1,19 @@
 import gradio as gr
 from ultralytics import YOLO
-from PIL import Image
-import numpy as np
 
-# load Model
 model = YOLO("yolov8n.pt")
 
-def detect_objects(image):
-    
-    results = model(image, conf=0.5)
-    annotated_img = results[0].plot()
-    annotated_img = annotated_img[:, :, ::-1]
-    return Image.fromarray(annotated_img)
+def detect(image):
+    results = model(image)
+    return results[0].plot()
 
-# Gradio Interface
 demo = gr.Interface(
-    fn=detect_objects,
+    fn=detect,
     inputs=gr.Image(type="pil", label="Apni Image Upload Karo"),
-    outputs=gr.Image(type="pil", label="Detected Objects"),
-    title="Day-11: Object Detection using YOLOv8",
-    description="Koi bhi image upload karo, YOLO us me objects ko dhoondh kar Bounding Box bana dega."
+    outputs=gr.Image(label="Detected Image"),
+    title="Object Detection using YOLOv8",
+    description="YOLOv8 se Object Detection - Day 11 Project"
 )
 
-if __name__ == "__main__":
-    demo.launch()
+# Share=False - Kyunke hum Cloudflare se link banayenge
+demo.launch(share=False)
