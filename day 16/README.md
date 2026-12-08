@@ -14,7 +14,3 @@ Example: 30 FPS = 30 images per second. Higher FPS = smoother video. Lower FPS =
 
 
 
-## Challenges Faced
-1.  VideoWriter was not saving because frame size and FPS must match the original video. Fixed by using same width, height, FPS from `cap.get()`.
-2.  Canny output is single-channel (grayscale), but VideoWriter needs 3-channel BGR. Fixed by converting back with `cv2.cvtColor(edges, cv2.COLOR_GRAY2BGR)`.
-3.  Webcam FPS returned 0 on some laptops, so used fallback FPS = 20.
