@@ -9,15 +9,6 @@
  - Channel 0 = Blue, Channel 1 = Green, Channel 2 = Red.
  - When OpenCV reads an image with cv2.imread(), it stores it in BGR order.
 
-# Why does it matter?
- If we read an image with OpenCV (BGR) and directly display it in Gradio
- (which expects RGB) without converting, colors will look swapped.
- Red will become Blue, and Blue will become Red.
- Example: A red car will look blue.
-
-# Solution used in this project:
- Gradio gives RGB, OpenCV needs BGR -> cv2.COLOR_RGB2BGR
- After processing, convert back BGR -> RGB for display -> cv2.COLOR_BGR2RGB
 
 # What is a Grayscale Image?
  - A grayscale image has only 1 channel instead of 3.
